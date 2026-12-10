@@ -15,8 +15,8 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<CrocodileEntity>> CROCODILE =
             ENTITY_TYPES.register("crocodile", () -> EntityType.Builder
                     .of(CrocodileEntity::new, MobCategory.CREATURE)
-                    .sized(1.45F, 0.72F)
-                    .clientTrackingRange(10)
+                    .sized(1.8F, 0.9F)
+                    .clientTrackingRange(12)
                     .build("crocodile"));
 
     private ModEntities() {}
