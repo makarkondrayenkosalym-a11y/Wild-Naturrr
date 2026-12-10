@@ -8,6 +8,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class CrocodileRenderer extends GeoEntityRenderer<CrocodileEntity> {
     public CrocodileRenderer(EntityRendererProvider.Context context) {
         super(context, new CrocodileModel());
-        this.shadowRadius = 0.65F;
+        this.withScale(0.45F, 0.60F);
+        this.shadowRadius = 0.9F;
     }
 }
