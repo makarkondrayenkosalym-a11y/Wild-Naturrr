@@ -1,31 +1,31 @@
-# Wild Nature
+# Wild Nature — Crocodile milestone
 
-A wildlife expansion mod for Minecraft 1.20.1 (Forge).
+Wild Nature is a Minecraft Java 1.20.1 Forge wildlife mod.
 
-## Planned wildlife
-- Crocodile — rivers, swamps and mangroves
-- Brown bear — forests and taiga
-- Moose — old-growth forests and taiga
-- Shark — oceans
-- Otter — rivers and lakes
-- Wild boar — forests
-- Eurasian lynx — taiga and forests
-- Deer — forests and meadows
-- Beaver — rivers and lakes
-- Eagle — mountains and forest edges
+## Current playable milestone
+- One custom GeckoLib crocodile entity.
+- Custom crocodile geometry, texture atlas and separate idle, walk, swim and attack animations.
+- Amphibious navigation with land movement and swimming.
+- Prey targeting for nearby animals; retaliates when attacked.
+- Swamp and mangrove-swamp natural spawning.
+- Creative-mode spawn egg and /summon support.
 
-## Development
-- Minecraft: 1.20.1
-- Forge: 47.x
-- Java: 17
-- GeckoLib: 4.x
+## Build requirements
+- Minecraft 1.20.1
+- Forge 47.2.0
+- Java 17
+- GeckoLib Forge 1.20.1 (4.7.1 or compatible 4.x)
 
-The project prioritizes custom models, expressive animations, biome-aware spawning, and natural animal behavior.
-
-## Build
-Use Java 17 and run:
+Build with Gradle 8.8:
 ```bash
-./gradlew build
+gradle build --no-daemon
 ```
 
-The first development milestone is a working mod foundation and the first fully integrated animal. Models and animations will be iterated in-game rather than treated as finished from placeholder assets.
+The first milestone intentionally registers only the crocodile. Other planned species are not registered until they have their own models, textures, animation sets and behavior, so placeholder assets cannot appear as broken entities.
+
+## Test in game
+1. Install Forge 1.20.1 and GeckoLib 4 for Minecraft 1.20.1.
+2. Put the built Wild Nature jar into the mods folder.
+3. Create a world with cheats enabled.
+4. Run `/summon wildnature:crocodile` or use the crocodile spawn egg.
+5. Test it in a swamp, river and on land.
