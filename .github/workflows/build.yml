@@ -16,6 +16,15 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check --quiet pillow numpy
           base64 --decode generate_croc_assets.py.gz.b64 | gzip -d > generate_croc_assets.py
+          python - <<'PY'
+          from pathlib import Path
+          script = Path("generate_croc_assets.py")
+          source = script.read_text(encoding="utf-8")
+          original = "base64.b64decode(MODEL_B64.read_text(encoding='ascii'))"
+          replacement = "base64.b64decode(''.join(part.read_text(encoding='ascii').strip() for part in sorted(ROOT.glob('croc_model_part_*.b64'))))"
+          assert original in source, "The generator source did not contain the expected model loader"
+          script.write_text(source.replace(original, replacement), encoding="utf-8")
+          PY
           python generate_croc_assets.py
       - name: Set up Java 17
         uses: actions/setup-java@v4
