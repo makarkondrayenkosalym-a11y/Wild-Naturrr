@@ -8,7 +8,8 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class CrocodileRenderer extends GeoEntityRenderer<CrocodileEntity> {
     public CrocodileRenderer(EntityRendererProvider.Context context) {
         super(context, new CrocodileModel());
-        this.withScale(0.45F, 0.60F);
-        this.shadowRadius = 0.9F;
+        // Model spans 128.6 Blockbench units: 0.7465 scale is exactly six blocks.
+        this.withScale(0.7465F, 0.7465F);
+        this.shadowRadius = 1.05F;
     }
 }
