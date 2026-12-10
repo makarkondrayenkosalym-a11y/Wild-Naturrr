@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -45,6 +46,7 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
 
     public CrocodileEntity(EntityType<? extends CrocodileEntity> type, Level level) {
         super(type, level);
+        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 1.12F, 1.0F, true);
         this.setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0F);
         this.setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER_BORDER, 0.0F);
     }
@@ -52,7 +54,7 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 36.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.22D)
+                .add(Attributes.MOVEMENT_SPEED, 0.27D)
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.ARMOR, 4.0D)
                 .add(Attributes.FOLLOW_RANGE, 24.0D);
@@ -68,9 +70,9 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.18D, true));
-        this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 1.0D, 40));
-        this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.65D));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.24D, true));
+        this.goalSelector.addGoal(2, new RandomSwimmingGoal(this, 1.18D, 40));
+        this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.82D));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
@@ -101,8 +103,8 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
     public boolean doHurtTarget(Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit && !this.level().isClientSide) {
-            // 14 server ticks correspond to the 0.7-second bite animation.
-            this.entityData.set(ATTACK_TICKS, 14);
+            // 13 server ticks match the 0.65-second GeckoLib bite animation.
+            this.entityData.set(ATTACK_TICKS, 13);
         }
         return hit;
     }
