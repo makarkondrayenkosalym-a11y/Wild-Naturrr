@@ -36,6 +36,7 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
             SynchedEntityData.defineId(CrocodileEntity.class, EntityDataSerializers.INT);
 
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.crocodile.idle");
+    private static final RawAnimation WATER_IDLE = RawAnimation.begin().thenLoop("animation.crocodile.water_idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.crocodile.walk");
     private static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.crocodile.swim");
     private static final RawAnimation ATTACK = RawAnimation.begin().thenPlay("animation.crocodile.attack");
@@ -100,7 +101,8 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
     public boolean doHurtTarget(Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit && !this.level().isClientSide) {
-            this.entityData.set(ATTACK_TICKS, 12);
+            // 14 server ticks correspond to the 0.7-second bite animation.
+            this.entityData.set(ATTACK_TICKS, 14);
         }
         return hit;
     }
@@ -131,12 +133,12 @@ public class CrocodileEntity extends PathfinderMob implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "crocodile_movement", 4, state -> {
+        controllers.add(new AnimationController<>(this, "crocodile_movement", 2, state -> {
             if (this.getAttackAnimationTicks() > 0) {
                 return state.setAndContinue(ATTACK);
             }
             if (this.isInWaterOrBubble()) {
-                return state.setAndContinue(SWIM);
+                return state.setAndContinue(state.isMoving() ? SWIM : WATER_IDLE);
             }
             if (state.isMoving()) {
                 return state.setAndContinue(WALK);
