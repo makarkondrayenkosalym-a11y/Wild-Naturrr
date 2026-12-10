@@ -15,9 +15,7 @@ jobs:
       - name: Generate detailed crocodile assets from the supplied Blockbench model
         run: |
           python -m pip install --disable-pip-version-check --quiet pillow numpy
-          base64 --decode croc.bbmodel.gz.b64 | gzip -d > /tmp/croc-source.json
           base64 --decode generate_croc_assets.py.gz.b64 | gzip -d > generate_croc_assets.py
-          cp /tmp/croc-source.json croc.bbmodel.gz.b64.source.json
           python generate_croc_assets.py
       - name: Set up Java 17
         uses: actions/setup-java@v4
